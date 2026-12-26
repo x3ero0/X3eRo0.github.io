@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en-us" dir="ltr">
+<head>
+  
+
+  
+
+
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>whoami | x3ero0&#39;s blog</title>
+<meta name="description" content="x3ero0&#39;s blog contains reverse engineering notes, crackmes, and CTF writeups.">
+<meta name="theme-color" content="#ecd7af">
+<script>
+  (() => {
+    const themeStorageKey = "reflector-theme";
+    const soundStorageKey = "reflector-sound";
+    const root = document.documentElement;
+    let theme = "light";
+    let sound = "off";
+
+    try {
+      const storedTheme = localStorage.getItem(themeStorageKey);
+      if (storedTheme === "light" || storedTheme === "dark") {
+        theme = storedTheme;
+      } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+        theme = "dark";
+      }
+
+      const storedSound = localStorage.getItem(soundStorageKey);
+      if (storedSound === "on" || storedSound === "off") {
+        sound = storedSound;
+      }
+    } catch (error) {
+      if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+        theme = "dark";
+      }
+    }
+
+    root.dataset.theme = theme;
+    root.dataset.sound = sound;
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) {
+      meta.setAttribute("content", theme === "dark" ? "#111315" : "#ecd7af");
+    }
+  })();
+</script>
+<link rel="icon" href="/img/favicon.ico">
+<link rel="preload" href="/fonts/ibm-plex-mono/IBMPlexMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
+      <link rel="stylesheet" href="/css/fonts.min.ab71c626ad6d8c8297ebeead6ff2366e1e0ab01b0327ae767df88440ef1f0de8.css" integrity="sha256-q3HGJq1tjIKX6&#43;6tb/I2bh4KsBsDJ652ffiEQO8fDeg=" crossorigin="anonymous">
+
+  <link rel="stylesheet" href="/css/chroma-light.css">
+  <link rel="stylesheet" href="/css/chroma-dark.css">
+      <link rel="stylesheet" href="/css/main.min.6885532f095275e276f446f24ee1ac049990750a72b683093693a764a79fd350.css" integrity="sha256-aIVTLwlSdeJ29EbyTuGsBJmQdQpytoMJNpOnZKef01A=" crossorigin="anonymous">
+
+
+        <script src="/js/main.7f1f3417cd3b7dae24b081929686a9d0041c28914c82e41fbfd02dd42d652bea.js" integrity="sha256-fx80F807fa4ksIGSloap0AQcKJFMguQfv9At1C1lK&#43;o=" crossorigin="anonymous" defer></script>
+
+
+  
+</head>
+<body class="page page-page section-home">
+  <div class="page-frame">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    
+      <header class="site-header">
+  <div class="header-panel">
+    <a class="brand" href="/">x3ero0&#39;s blog</a>
+    <p class="header-summary">My personal corner of the internet.</p>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>[menu]</button>
+    <nav id="site-nav" class="site-nav" data-nav aria-label="Primary">
+      
+  <ul class="nav-list">
+      <li>
+        <a class="nav-link" href="/">home</a>
+      </li>
+      <li>
+        <a class="nav-link" href="/posts/">posts</a>
+      </li>
+      <li>
+        <a class="nav-link" href="/crackmes/">crackmes</a>
+      </li>
+      <li>
+        <a class="nav-link" href="/games/">games</a>
+      </li>
+      <li>
+        <a class="nav-link" href="/cve.html">cves</a>
+      </li>
+      <li>
+        <a class="nav-link is-active" href="/whoami/">whoami</a>
+      </li>
+  </ul>
+
+    </nav>
+  </div>
+</header>
+
+    
+    <main id="main-content" class="site-main">
+      
+  
+  <article class="document">
+    
+    
+      <h1 class="sr-only">whoami</h1>
+    
+    <div class="document-body">
+      
+<section class="whoami-header">
+  <div class="whoami-profile">
+    <div class="image-window whoami-photo-window">
+      <div class="window-content">
+        <img class="whoami-photo" alt="Profile picture" decoding="async" data-photo-choices="[&#34;/whoami/profile-0_hu_84378a2db7469482.webp&#34;,&#34;/whoami/profile-1_hu_baaa111779cce08e.webp&#34;,&#34;/whoami/profile-3_hu_a77e802fd5730cdf.webp&#34;]">
+        <script>
+          (() => {
+            const photo = document.currentScript.parentElement.querySelector("[data-photo-choices]");
+            const choices = JSON.parse(photo.dataset.photoChoices);
+            photo.src = choices[Math.floor(Math.random() * choices.length)];
+          })();
+        </script>
+        <noscript><img class="whoami-photo" src="/whoami/profile-0_hu_84378a2db7469482.webp" alt="Profile picture"></noscript>
+      </div>
+    </div>
+<div class="whoami-downloads">
+  <div class="cassette-button-group" role="group" aria-label="Downloads">
+    <a
+      class="cassette-button cassette-button-momentary"
+      href="https://gitlab.com/x3ero0/resume/-/releases/permalink/latest/downloads/resume.pdf"
+      data-momentary-button
+      data-hit-sound-trigger
+      data-no-hover-sound
+    >RESUME (PDF)</a>
+    <a
+      class="cassette-button cassette-button-momentary"
+      href="https://gitlab.com/x3ero0/resume/-/releases/permalink/latest/downloads/cv.pdf"
+      data-momentary-button
+      data-hit-sound-trigger
+      data-no-hover-sound
+    >CV (PDF)</a>
+  </div>
+</div>
+  </div>
+  <div class="whoami-about">
+    <p>I&rsquo;m a PhD student at Arizona State University, where I work in the
+<a href="https://sefcom.asu.edu/">SEFCOM lab</a>.</p>
+<p>I&rsquo;m also a co-captain of <a href="https://shellphish.net/">Shellphish</a>, and I run
+<a href="https://ctf.asu.edu/education/ace-ctf-academy/">CTF Academy</a> as its head sensei.</p>
+<p>When I&rsquo;m not hacking, I like to play video games and guitar, go bouldering and
+hiking, and I&rsquo;m into physical media.</p>
+<p>I also firmly believe that vim beats emacs and spaces beat tabs, even if nobody is
+having those debates anymore in the age of AI.</p>
+
+  </div>
+</section>
+
+<h2 id="publications">Publications</h2>
+
+<div class="resume-entries">
+  <div class="resume-entry">
+    <p class="resume-entry-title"><span class="resume-entry-date">Mar 2027</span> · <strong><a href="https://arxiv.org/abs/2603.18355">Pushan: Trace-Free Deobfuscation of Virtualization-Obfuscated Binaries</a></strong>
+    </p>
+    <p class="resume-entry-authors">Ashwin Sudhir, Zion Leonahenahe Basque, Wil Gibbs, Ati Priya Bajaj, <strong>Pulkit Singh Singaria</strong>, Mitchell Zakocs, Jie Hu, Moritz Schloegel, Tiffany Bao, Adam Doupé, Yan Shoshitaishvili, Ruoyu Wang</p>
+    <p class="resume-entry-details"><em>Network and Distributed System Security Symposium (NDSS) 2027</em>. To appear.</p>
+  </div>
+  <div class="resume-entry">
+    <p class="resume-entry-title"><span class="resume-entry-date">Feb 2027</span> · <strong><a href="https://2027.sigcse-ts.acm.org/">Peer Mentorship in Live CTF Competitions: The CTF Academy Experience</a></strong>
+    </p>
+    <p class="resume-entry-authors"><strong>Pulkit Singh Singaria</strong>, Connor Nelson, Yan Shoshitaishvili</p>
+    <p class="resume-entry-details"><em>ACM SIGCSE Technical Symposium (SIGCSE TS) 2027</em>. To appear.</p>
+  </div>
+  <div class="resume-entry">
+    <p class="resume-entry-title"><span class="resume-entry-date">Jul 2026</span> · <strong><a href="https://ieeexplore.ieee.org/abstract/document/11624217">ARVO: Atlas of Reproducible Vulnerabilities for Open-Source Software</a></strong>
+    </p>
+    <p class="resume-entry-authors">Xiang Mei, Jordi Del Castillo, <strong>Pulkit Singh Singaria</strong>, Haoran Xi, Abdelouahab Benchikh, Tiffany Bao, Ruoyu Wang, Yan Shoshitaishvili, Adam Doupé, Hammond Pearce, Brendan Dolan-Gavitt</p>
+    <p class="resume-entry-details"><em>IEEE European Symposium on Security and Privacy (EuroS&amp;P)</em>. <strong>Distinguished Paper Award</strong>.</p>
+  </div>
+</div>
+
+
+    </div>
+    <footer class="document-footer">
+      
+    </footer>
+  </article>
+
+  
+  
+  
+
+
+
+
+  
+  
+
+    </main>
+    
+      
+
+
+
+
+
+
+  
+  
+  
+  
+  
+
+
+<aside class="theme-sidebar" aria-label="Theme controls">
+  <div class="sidebar-stack">
+    <div class="sidebar-column">
+      <div class="theme-window sidebar-options">
+        <div class="window-titlebar">
+          <span class="window-title">options</span>
+        </div>
+        <div class="window-content theme-window-content">
+          <div class="control-grid">
+            <div class="control-block control-block-theme">
+              <div class="cassette-button-group" role="group" aria-label="Theme">
+                <button
+                  class="cassette-button"
+                  type="button"
+                  data-theme-choice="dark"
+                  aria-pressed="false"
+                >dark</button>
+                <button
+                  class="cassette-button"
+                  type="button"
+                  data-theme-choice="light"
+                  aria-pressed="false"
+                >light</button>
+              </div>
+            </div>
+            <div class="control-block">
+              <div class="cassette-button-group">
+                <button class="cassette-button sound-button" type="button" data-sound-toggle aria-pressed="false">
+                  <img class="sound-icon sound-icon-on" src="/img/on.svg" alt="Sound on" aria-hidden="true">
+                  <img class="sound-icon sound-icon-off" src="/img/off.svg" alt="Sound off" aria-hidden="true">
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      
+      
+      <section class="links-window links-inline sidebar-links" aria-label="Links">
+        <div class="window-titlebar">
+          <span class="window-title">links</span>
+        </div>
+        <div class="window-content">
+          
+
+  
+  
+  
+
+  
+    
+    
+  
+    
+    
+      
+        
+        
+        
+      
+    
+  
+    
+    
+      
+        
+        
+        
+        
+          
+          
+        
+        
+        
+      
+    
+  
+    
+    
+      
+        
+        
+        
+        
+          
+          
+        
+        
+        
+      
+    
+  
+    
+    
+  
+    
+    
+      
+        
+          
+        
+        
+        
+      
+    
+  
+    
+    
+      
+        
+        
+        
+        
+          
+          
+        
+        
+        
+      
+    
+  
+    
+    
+      
+        
+        
+        
+        
+          
+          
+        
+        
+        
+      
+    
+  
+    
+    
+      
+        
+        
+        
+        
+          
+          
+        
+        
+        
+      
+    
+  
+    
+    
+      
+        
+        
+        
+        
+          
+          
+        
+        
+        
+      
+    
+  
+    
+    
+      
+        
+        
+        
+        
+          
+          
+        
+        
+        
+      
+    
+  
+    
+    
+  
+    
+    
+      
+        
+          
+        
+        
+        
+      
+    
+  
+    
+    
+      
+        
+        
+        
+        
+          
+          
+        
+        
+        
+      
+    
+  
+    
+    
+  
+
+  
+    
+  
+
+  <div class="links-feed links-columns">
+    
+    
+    <section class="links-group links-group-personal">
+      <p class="links-group-title">personal</p>
+      <ul class="links-list">
+        
+        <li class="links-entry">
+          <a class="links-item" href="https://github.com/x3ero0" target="_blank" rel="noopener noreferrer">github</a>
+        </li>
+        
+        <li class="links-entry">
+          <a class="links-item" href="https://x3ero0.dev/nanogram.html" target="_blank" rel="noopener noreferrer">nanogram</a>
+        </li>
+        
+      </ul>
+      <figure class="links-model" data-links-model data-model-state="loading" data-renderer-url="/wasm/model-renderer/0f159abca3abab5c5c9750f02e561f477a453324ce75d45b5620bd5bfdf8c15f/model-view.js" data-model-options="[{&#34;id&#34;:&#34;gnu&#34;,&#34;model&#34;:&#34;/models/header/gnu-linux-ps1.c611c5aebae5e91aeeab4c2dd43ac25aea475ceae7596fba567e457268ac73df.glb&#34;,&#34;name&#34;:&#34;GNU / Linux coin&#34;},{&#34;id&#34;:&#34;pick&#34;,&#34;model&#34;:&#34;/models/header/flow-gloss-ps1.81b7da00b8e664eb85b701b49faa3ea6ba8d330138fc7ab52344f9637ed87c83.glb&#34;,&#34;name&#34;:&#34;Dunlop Flow Gloss guitar pick&#34;}]" data-model-id="gnu" data-model-url="/models/header/gnu-linux-ps1.c611c5aebae5e91aeeab4c2dd43ac25aea475ceae7596fba567e457268ac73df.glb" data-model-name="GNU / Linux coin"></figure>
+
+    </section>
+    
+    
+    <section class="links-group">
+      <p class="links-group-title">hacking</p>
+      <ul class="links-list">
+        
+        <li class="links-entry">
+          <a class="links-item" href="https://shellphish.net/" target="_blank" rel="noopener noreferrer">shellphish</a>
+        </li>
+        
+        <li class="links-entry">
+          <a class="links-item" href="https://ctf.asu.edu/education/ace-ctf-academy/" target="_blank" rel="noopener noreferrer">ctf-academy</a>
+        </li>
+        
+        <li class="links-entry">
+          <a class="links-item" href="https://pwn.college" target="_blank" rel="noopener noreferrer">pwn.college</a>
+        </li>
+        
+        <li class="links-entry">
+          <a class="links-item" href="https://blog.zolutal.io/" target="_blank" rel="noopener noreferrer">zolutal</a>
+        </li>
+        
+        <li class="links-entry">
+          <a class="links-item" href="https://deut-erium.github.io/" target="_blank" rel="noopener noreferrer">deut-erium</a>
+        </li>
+        
+      </ul>
+      
+    </section>
+    
+    
+    <section class="links-group">
+      <p class="links-group-title">programming</p>
+      <ul class="links-list">
+        
+        <li class="links-entry">
+          <a class="links-item" href="https://brightprogrammer.in" target="_blank" rel="noopener noreferrer">brightprogrammer.in</a>
+        </li>
+        
+      </ul>
+      
+    </section>
+    
+  </div>
+
+
+        </div>
+      </section>
+      
+      
+    </div>
+
+    
+</aside>
+
+    
+    <footer class="site-footer">
+  <div class="footer-panel">
+    <p>Copying is an act of love, feel free to copy.</p>
+    
+      <a class="footer-credits" href="/models/header/ARTWORK-LICENSE.txt">Credits</a>
+    
+  </div>
+</footer>
+
+  </div>
+  
+    
+<aside class="links-sidebar" aria-label="Links">
+  <section class="links-window">
+    <div class="window-titlebar">
+      <span class="window-title">links</span>
+    </div>
+    <div class="window-content">
+      
+
+  
+  
+  
+
+  
+    
+    
+  
+    
+    
+      
+        
+        
+        
+      
+    
+  
+    
+    
+      
+        
+        
+        
+        
+          
+          
+        
+        
+        
+      
+    
+  
+    
+    
+      
+        
+        
+        
+        
+          
+          
+        
+        
+        
+      
+    
+  
+    
+    
+  
+    
+    
+      
+        
+          
+        
+        
+        
+      
+    
+  
+    
+    
+      
+        
+        
+        
+        
+          
+          
+        
+        
+        
+      
+    
+  
+    
+    
+      
+        
+        
+        
+        
+          
+          
+        
+        
+        
+      
+    
+  
+    
+    
+      
+        
+        
+        
+        
+          
+          
+        
+        
+        
+      
+    
+  
+    
+    
+      
+        
+        
+        
+        
+          
+          
+        
+        
+        
+      
+    
+  
+    
+    
+      
+        
+        
+        
+        
+          
+          
+        
+        
+        
+      
+    
+  
+    
+    
+  
+    
+    
+      
+        
+          
+        
+        
+        
+      
+    
+  
+    
+    
+      
+        
+        
+        
+        
+          
+          
+        
+        
+        
+      
+    
+  
+    
+    
+  
+
+  
+    
+  
+
+  <div class="links-feed">
+    
+    
+    <section class="links-group links-group-personal">
+      <p class="links-group-title">personal</p>
+      <ul class="links-list">
+        
+        <li class="links-entry">
+          <a class="links-item" href="https://github.com/x3ero0" target="_blank" rel="noopener noreferrer">github</a>
+        </li>
+        
+        <li class="links-entry">
+          <a class="links-item" href="https://x3ero0.dev/nanogram.html" target="_blank" rel="noopener noreferrer">nanogram</a>
+        </li>
+        
+      </ul>
+      <figure class="links-model" data-links-model data-model-state="loading" data-renderer-url="/wasm/model-renderer/0f159abca3abab5c5c9750f02e561f477a453324ce75d45b5620bd5bfdf8c15f/model-view.js" data-model-options="[{&#34;id&#34;:&#34;gnu&#34;,&#34;model&#34;:&#34;/models/header/gnu-linux-ps1.c611c5aebae5e91aeeab4c2dd43ac25aea475ceae7596fba567e457268ac73df.glb&#34;,&#34;name&#34;:&#34;GNU / Linux coin&#34;},{&#34;id&#34;:&#34;pick&#34;,&#34;model&#34;:&#34;/models/header/flow-gloss-ps1.81b7da00b8e664eb85b701b49faa3ea6ba8d330138fc7ab52344f9637ed87c83.glb&#34;,&#34;name&#34;:&#34;Dunlop Flow Gloss guitar pick&#34;}]" data-model-id="gnu" data-model-url="/models/header/gnu-linux-ps1.c611c5aebae5e91aeeab4c2dd43ac25aea475ceae7596fba567e457268ac73df.glb" data-model-name="GNU / Linux coin"></figure>
+
+    </section>
+    
+    
+    <section class="links-group">
+      <p class="links-group-title">hacking</p>
+      <ul class="links-list">
+        
+        <li class="links-entry">
+          <a class="links-item" href="https://shellphish.net/" target="_blank" rel="noopener noreferrer">shellphish</a>
+        </li>
+        
+        <li class="links-entry">
+          <a class="links-item" href="https://ctf.asu.edu/education/ace-ctf-academy/" target="_blank" rel="noopener noreferrer">ctf-academy</a>
+        </li>
+        
+        <li class="links-entry">
+          <a class="links-item" href="https://pwn.college" target="_blank" rel="noopener noreferrer">pwn.college</a>
+        </li>
+        
+        <li class="links-entry">
+          <a class="links-item" href="https://blog.zolutal.io/" target="_blank" rel="noopener noreferrer">zolutal</a>
+        </li>
+        
+        <li class="links-entry">
+          <a class="links-item" href="https://deut-erium.github.io/" target="_blank" rel="noopener noreferrer">deut-erium</a>
+        </li>
+        
+      </ul>
+      
+    </section>
+    
+    
+    <section class="links-group">
+      <p class="links-group-title">programming</p>
+      <ul class="links-list">
+        
+        <li class="links-entry">
+          <a class="links-item" href="https://brightprogrammer.in" target="_blank" rel="noopener noreferrer">brightprogrammer.in</a>
+        </li>
+        
+      </ul>
+      
+    </section>
+    
+  </div>
+
+
+    </div>
+  </section>
+</aside>
+
+<script src="/js/links-models.64c2b3107dd861a51e347dbdab08dc6d187522f09a915d5cd1b39d325532d563.js" integrity="sha256-ZMKzEH3YYaUeNH29qwjcbRh1IvCakV1c0bOdMlUy1WM=" crossorigin="anonymous" defer></script></body>
+</html>

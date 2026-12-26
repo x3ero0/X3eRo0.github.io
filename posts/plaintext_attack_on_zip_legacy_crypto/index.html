@@ -52,10 +52,10 @@
 
   <link rel="stylesheet" href="/css/chroma-light.css">
   <link rel="stylesheet" href="/css/chroma-dark.css">
-      <link rel="stylesheet" href="/css/main.min.904fe6abd346019c65a721f3213079e9a1e32196ef1649036c92a2028be53db8.css" integrity="sha256-kE/mq9NGAZxlpyHzITB56aHjIZbvFkkDbJKiAovlPbg=" crossorigin="anonymous">
+      <link rel="stylesheet" href="/css/main.min.6885532f095275e276f446f24ee1ac049990750a72b683093693a764a79fd350.css" integrity="sha256-aIVTLwlSdeJ29EbyTuGsBJmQdQpytoMJNpOnZKef01A=" crossorigin="anonymous">
 
 
-        <script src="/js/main.3fe25dbc15225565e145b3027e75866d88c10d245fb7a9f22bad31c126ad62df.js" integrity="sha256-P&#43;JdvBUiVWXhRbMCfnWGbYjBDSRft6nyK60xwSatYt8=" crossorigin="anonymous" defer></script>
+        <script src="/js/main.7f1f3417cd3b7dae24b081929686a9d0041c28914c82e41fbfd02dd42d652bea.js" integrity="sha256-fx80F807fa4ksIGSloap0AQcKJFMguQfv9At1C1lK&#43;o=" crossorigin="anonymous" defer></script>
 
 
   
@@ -87,6 +87,9 @@
       <li>
         <a class="nav-link" href="/cve.html">cves</a>
       </li>
+      <li>
+        <a class="nav-link" href="/whoami/">whoami</a>
+      </li>
   </ul>
 
     </nav>
@@ -98,9 +101,11 @@
       
   
   <article class="document">
-    <header class="document-header">
-      <h1>Plaintext Attack on Zip</h1>
-      <div class="meta-line">
+    
+    
+      <header class="document-header">
+        <h1>Plaintext Attack on Zip</h1>
+        <div class="meta-line">
   
   
     <time class="page-meta-date" datetime="2020-03-27T09:54:19Z">2020-03-27</time>
@@ -109,8 +114,9 @@
   
 </div>
 
-      
-    </header>
+        
+      </header>
+    
     <div class="document-body">
       <h3 id="the-vulnerability">The Vulnerability</h3>
 <p>The PKZIP program is one of the more widely used archive/compression programs on personal computers. PKZIP provides a stream cipher which allows users to scramble files with variable length keys ( passwords ). We can find the internal representation of the key within a few hours on a PC using a few bytes of known plaintext. This Stream cipher was designed by Roger Schlafly.
@@ -275,6 +281,8 @@ So, we run pkcrack and wait, and wait, and some more wait.</p>
   </article>
 
   
+  
+    
 
 
 
@@ -428,10 +436,12 @@ So, we run pkcrack and wait, and wait, and some more wait.</p>
 </section>
 
   
+  
 
 
 
 
+  
   
     <nav class="document-nav" aria-label="Article navigation">
       
